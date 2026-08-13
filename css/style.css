@@ -430,6 +430,7 @@ footer ul li a{
         padding-top: 0.5rem;
         padding-bottom: 1rem;
         padding-left: 1rem;
+        display: none;
      
     }
 
