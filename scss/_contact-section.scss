@@ -1,0 +1,115 @@
+.contact-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.contact-left {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+}
+
+.contact-left-title h2 {
+    font-weight: 600;
+    color: #2563eb;
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.contact-left hr {
+    border: none;
+    width: 120px;
+    height: 5px;
+    background-color: #2563eb;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contact-inputs {
+    width: 400px;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #666;
+    border-radius: 50px;
+    border: 2px solid #0e141b;
+}
+
+.contact-left textarea {
+    height: 140px;
+    width: 400px;
+    padding: 15px;
+    border-radius: 25px;
+}
+
+.contact-inputs:focus {
+    border: 2px solid #2563eb;
+}
+
+.contact-container::placeholder {
+    color: #a9a9a9;
+}
+
+.contact-left button {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    color: #fff;
+    gap: 10px;
+    border: 2px solid #0e141b;
+    border-radius: 50px;
+    background: #0e141b;
+    cursor: pointer;
+    font-weight: 300;
+    transition:
+        transform 0.3s ease-in-out,
+        box-shadow 0.3s ease;
+}
+
+.contact-left button:hover,
+.contact-left button:focus-visible {
+    background-color: white;
+    color: #0e141b;
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .element:hover,
+    .element:focus-visible {
+        transform: scale(1.05) translateY(-5px);
+    }
+}
+
+.contact-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contact-right img {
+    width: 50vh;
+    height: 50vh;
+}
+
+.contact-left button i:hover {
+    transition: 0.3s ease-in-out;
+}
+
+@media (max-width: 768px) {
+    .contact-inputs {
+        width: 80vw;
+    }
+
+    .contact-right {
+        display: none;
+    }
+
+    .contact-left textarea {
+        width: 80vw;
+    }
+}
