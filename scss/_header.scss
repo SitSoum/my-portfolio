@@ -5,6 +5,7 @@ header {
   transform: translate(-50%);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 5rem;
   background-color: #0e141b;
   backdrop-filter: blur(8px);
@@ -53,9 +54,11 @@ li a::before {
   background-color: #2563eb;
 }
 
-li a:hover::before {
+li a:hover::before ,li a.active::before {
   width: 100%;
 }
+
+
 
 .visit-btn {
   padding: 0.8rem 1.5rem;
@@ -144,5 +147,14 @@ li a:hover::before {
 
   header .logo {
     font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 1rem 2rem;
+    // gap: 4rem;
+    gap:0
+  
   }
 }

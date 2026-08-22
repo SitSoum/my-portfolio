@@ -1,0 +1,134 @@
+.experience-timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.timeline-container {
+  padding: 10px 50px;
+  position: relative;
+  width: 50%;
+}
+
+.timeline-text-box {
+  padding: 20px 30px;
+  background: #fff;
+  position: relative;
+  border-radius: 6px;
+  font-size: 15px;
+  box-shadow: 0px 8px 16px 7px rgba(0, 0, 0, 0.5);
+  font-size: 15px;
+  min-height: 155px;
+
+}
+
+.experience-timeline .left-container {
+  left: 0;
+}
+
+.experience-timeline .right-container {
+  left: 50%;
+}
+
+.experience-timeline::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 100%;
+  background: #2563eb;
+  top: 0;
+  left: 50%;
+  margin-left: -3px;
+  z-index: -1;
+}
+
+.timeline-text-box h2 {
+  font-weight: 600;
+}
+
+.timeline-text-box small {
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.timeline-container .left-container-arrow {
+  height: 0;
+  width: 0;
+  position: absolute;
+  top: 28px;
+  z-index: 1;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 15px solid white;
+  right: -15px;
+}
+
+.timeline-container .right-container-arrow {
+  height: 0;
+  width: 0;
+  position: absolute;
+  top: 28px;
+  z-index: 1;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-right: 15px solid white;
+  left: -15px;
+}
+
+.timeline-node {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  right: -20px;
+  top: 32px;
+  z-index: 10;
+  background: #0e141b;
+}
+
+.right-container .timeline-node {
+  left: -20px;
+}
+
+@media screen and (max-width: 800px) {
+  .experience-timeline {
+    margin: 50px auto;
+  }
+
+  .experience-timeline::after {
+    left: 31px;
+  }
+
+  .timeline-container {
+    width: 100%;
+    padding-left: 80px;
+    padding-right: 25px;
+  }
+
+    .timeline-text-box {
+    font-size: 13px;
+  }
+
+  .timeline-text-box small {
+    margin-bottom: 10px;
+  }
+
+  .experience-timeline .right-container {
+    left: 0;
+  }
+
+  .left-container .timeline-node,
+  .right-container .timeline-node {
+    left: 10px;
+  }
+
+  .timeline-container .left-container-arrow,
+  .timeline-container .right-container-arrow {
+    border-right: 15px solid #fff;
+    border-left: 0;
+    left: -15px;
+  }
+
+
+}

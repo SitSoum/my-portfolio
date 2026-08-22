@@ -30,14 +30,30 @@ section {
   transition: 0.2s ease-in-out;
 }
 
-.btn:hover {
-  background-color: #0e141b;
-  color: white;
-}
+// .btn:hover {
+//   background-color: #0e141b;
+//   color: white;
+// }
 
 .section-title {
   text-align: center;
   font-size: 4rem;
   font-weight: 600;
   margin-bottom: 3rem;
+}
+
+@media (max-width: 480px) {
+  section {
+    min-height: 100vh;
+    padding: 8rem 6%;
+    width: 100%;
+    position: relative;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+  }
 }

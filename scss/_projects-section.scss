@@ -11,7 +11,7 @@
   position: sticky;
   top: calc(var(--i) * 40px);
 
-  width: 80%;
+  width: 70%;
   height: 100%;
   margin: 0 auto;
 
@@ -23,7 +23,7 @@
   corner-shape: squircle;
   overflow: hidden;
 
-  background-color: #0e141b;
+  background: linear-gradient(90deg, #434343, #262626);
   color: white;
 
   transform-style: preserve-3d;
@@ -53,17 +53,116 @@
   }
 }
 
+
+
 .project-card > img {
-  width: 50%;
-  height: 100%;
+  width: 40%;
+  height: 90%;
   object-fit: scale-down;
 
   transition: transform 0.5s ease;
 }
 
+
+/* =========================
+   Project Gallery
+   ========================= */
+
+.project-gallery {
+  position: relative;
+  width: 50%;
+  height: 90%;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-gallery img {
+  position: absolute;
+   cursor: pointer;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.5s ease,
+    z-index 0s,
+    box-shadow 0.5s ease;
+}
+
+.project-gallery img.active-image {
+  z-index: 100 !important;
+  transform: scale(1.2) rotate(0deg) translateZ(100px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Main screenshot */
+.gallery-main {
+  position: relative !important;
+  width: 65%;
+  height: 75%;
+  z-index: 5;
+
+  transform: rotate(0deg) translateZ(30px);
+}
+
+/* Small screenshots */
+.gallery-card {
+  width: 42%;
+  height: 45%;
+}
+
+/* Top-left */
+.gallery-card-1 {
+  top: 3%;
+  left: 2%;
+  z-index: 2;
+  transform: rotate(-10deg) translate(-10px, -5px);
+}
+
+/* Bottom-right */
+.gallery-card-2 {
+  right: 0;
+  bottom: 3%;
+  z-index: 3;
+  transform: rotate(9deg) translate(10px, 5px);
+}
+
+/* Top-right */
+.gallery-card-3 {
+  top: 8%;
+  right: 2%;
+  z-index: 1;
+  transform: rotate(12deg) translate(15px, -5px);
+}
+
+
+/* =========================
+   Hover Effects
+   ========================= */
+
+.project-gallery:hover .gallery-main {
+  transform: scale(1.04) translateZ(50px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+}
+
+.project-gallery:hover .gallery-card-1 {
+  transform: rotate(-15deg) translate(-25px, -15px) scale(1.02);
+}
+
+.project-gallery:hover .gallery-card-2 {
+  transform: rotate(14deg) translate(25px, 15px) scale(1.02);
+}
+
+.project-gallery:hover .gallery-card-3 {
+  transform: rotate(17deg) translate(25px, -15px) scale(1.02);
+}
+
 .project-card:hover > img {
   transform: scale(1.04);
 }
+
 
 .project-info {
   position: relative;
@@ -78,7 +177,7 @@
 
   padding: 3rem;
 
-  background-color: #0e141b;
+  // background: linear-gradient(90deg, #434343, #262626);
   z-index: 2;
 }
 
@@ -130,15 +229,23 @@
   z-index: 3;
 }
 
+@media (max-width: 1280px) {
+  .project-info h2 {
+    font-size: 2rem;
+  }
+
+  .project-info p {
+    font-size: 1.2rem;
+  }
+}
+
 @media (max-width: 768px) {
-
-
   .project-card {
     width: 100%;
     height: auto;
     min-height: 600px;
 
-    flex-direction: column;
+    flex-direction: column-reverse;
   }
 
   .project-info {
@@ -159,10 +266,24 @@
   }
 
   .project-info p {
-    margin-top: 1rem;
+    font-size: 1rem;
   }
 
   .project-info .btn-group {
     margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .project-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .project-info p {
+    margin-top: 0.8rem;
+  }
+
+  .project-info .btn-group {
+    margin-top: 1.3rem;
   }
 }
