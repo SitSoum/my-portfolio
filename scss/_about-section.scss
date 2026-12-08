@@ -32,10 +32,26 @@
   color: var(--lime);
 }
 
-.hero-summary {
-  max-width: 34rem;
-  color: var(--muted);
-  font-size: 1.05rem;
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  img {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .hero-actions {
