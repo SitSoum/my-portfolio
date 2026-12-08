@@ -267,20 +267,53 @@
 
           </article>
 
-          <article class="project" data-reveal data-video="" aria-labelledby="palm-title">
+          <article class="project" data-reveal data-video="assets/videos/palm-leaf-demo.mp4" data-captions="" aria-labelledby="palm-title">
             <div class="project-main">
               <div class="project-visual">
               <div class="project-media">
                 <img
                   class="project-poster"
-                  src="assets/images/project-plam-leaf-manuscript.webp"
-                  width="1234"
-                  height="678"
+                  src="assets/images/palm-leaf-demo-poster.webp"
+                  width="1400"
+                  height="788"
                   loading="lazy"
-                  alt="Khmer palm-leaf manuscript images before and after background removal"
+                  alt="The palm-leaf tool comparing a zoomed part of a Khmer manuscript leaf with its binarized result: brown leaf above, black text on white below"
                 />
+                <button class="btn btn-primary play-demo" type="button" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg> Play demo
+                </button>
               </div>
               <div class="dim" aria-hidden="true"><span>Computer vision</span></div>
+              <ol class="chapters" aria-label="Demo chapters" hidden>
+                <li>
+                  <button class="chapter" type="button" data-time="0">
+                    <span class="time">0:00</span>
+                    <strong>Original scan</strong>
+                    <span>One leaf as scanned, zoomed in on the ink.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="6">
+                    <span class="time">0:06</span>
+                    <strong>Background removal</strong>
+                    <span>YOLO and SAM trace the leaf and white out the rest.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="12">
+                    <span class="time">0:12</span>
+                    <strong>Cleaned output</strong>
+                    <span>Characters found, then the text turned black on white.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="19">
+                    <span class="time">0:19</span>
+                    <strong>Check against the scan</strong>
+                    <span>The scan and the result, zoomed in together.</span>
+                  </button>
+                </li>
+              </ol>
               </div>
 
               <div class="project-body">
