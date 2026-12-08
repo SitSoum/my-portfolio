@@ -1,59 +1,209 @@
-* {
+// Shared design tokens, type, spacing and focus styles for the dark blueprint theme.
+
+:root {
+  --bg: #10161b;
+  --panel: #192228;
+  --panel-raised: #1f2a31;
+  --text: #f2f4f3;
+  --muted: #aab6bd;
+  --line: #303b43;
+  --lime: #cdeb2c;
+  --lime-ink: #10161b;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --header-h: 64px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --page-max: 1200px;
+  --radius: 10px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  // Interests patterns, drawn as tiny SVG tiles: plus marks for the sheet, dots for the quote panel.
+  --pattern-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19v10M19 24h10' stroke='%23243038' stroke-width='1.2'/%3E%3C/svg%3E");
+  --pattern-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='1.3' fill='%233d4a54'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  text-decoration: none;
+}
+
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
   list-style: none;
 }
 
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
 section {
-  min-height: 100vh;
-  padding: 8rem 12%;
-  width: 100%;
   position: relative;
+  width: 100%;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+}
+
+.section-title {
+  max-width: var(--page-max);
+  margin: 0 auto 2.5rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+// Dimension line: end ticks, a rule between them, the label set into the middle.
+.dim {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 14px;
+  margin: 0.6rem 0 0.9rem;
+  border-inline: 1px solid var(--muted);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid #4a5862;
+  }
+
+  span {
+    position: relative;
+    padding: 0 0.6rem;
+    background: var(--dim-bg, var(--bg));
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 14px;
+    color: var(--lime);
+  }
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .btn-group {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .btn {
-  border-radius: 3rem;
-  padding: 0.5rem 1.5rem;
-  border: 2px solid #0e141b;
-  cursor: pointer;
-  font-weight: 500;
-  text-wrap: nowrap;
-  transition: 0.2s ease-in-out;
-}
-
-// .btn:hover {
-//   background-color: #0e141b;
-//   color: white;
-// }
-
-.section-title {
-  text-align: center;
-  font-size: 4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
   font-weight: 600;
-  margin-bottom: 3rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+
+  &:hover {
+    border-color: var(--muted);
+  }
 }
 
-@media (max-width: 480px) {
-  section {
-    min-height: 100vh;
-    padding: 8rem 6%;
-    width: 100%;
-    position: relative;
+.btn-primary {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--lime-ink);
+
+  &:hover {
+    background: #dcf55a;
+    border-color: #dcf55a;
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 500;
+  transition: color 180ms var(--ease);
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .section-title {
-    text-align: center;
-    font-size: 3rem;
-    font-weight: 600;
-    margin-bottom: 3rem;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

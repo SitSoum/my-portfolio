@@ -1,70 +1,169 @@
-.personal-interests{
-  margin-top: 5rem;
+// Interests: a drawing sheet. Numbered figures sit on a faint plus-mark grid; a dimension line under
+// each photo names what it is, and the quote panel uses a dot-grid fill.
+
+
+.interests {
+  border-top: 1px solid var(--line);
+  background: var(--pattern-plus);
 }
 
-.gallery {
-  width: 100%;
-  
-}
-
-.gallery-header {
-  text-align: center;
-  margin-bottom: 3rem;
-
-  h2 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  p {
-    color: #666;
-  }
-}
-
-.gallery-grid {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-
+.interests-sheet {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2.5rem 1.75rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
 }
 
-.gallery-item {
-  position: relative;
+.interests-title {
+  grid-column: 1 / -1;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.interest {
+  display: flex;
+  flex-direction: column;
+}
+
+.interest-frame {
   overflow: hidden;
-  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: border-color 200ms var(--ease);
 
   img {
-    display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
   }
 }
 
-.gallery-label {
-  padding: 1rem 0;
+.interest:hover .interest-frame {
+  border-color: #4a5862;
+}
 
+.interest figcaption {
   h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+    margin: 0.15rem 0 0.35rem;
   }
 
-  p {
-    margin: 0;
-    color: #666;
-    line-height: 1.5;
+  p,
+  blockquote {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  p + p {
+    margin-top: 0.4rem;
+  }
+
+  blockquote {
+    margin-top: 0.6rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--line);
+    font-style: italic;
   }
 }
 
-@media (max-width: 1080px) {
-  .gallery-item:nth-child(5) {
+.fig-no {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+// Sheet layout: a wide figure beside a 4:3 one, three equal figures, then the statue beside its quote.
+.i-ghost {
+  grid-column: span 7;
+
+  img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.i-casper {
+  grid-column: span 5;
+
+  img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.i-coffee,
+.i-mountain,
+.i-sword {
+  grid-column: span 4;
+}
+
+.i-qi {
+  grid-column: span 5;
+}
+
+.interest-quote {
+  grid-column: span 7;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  aspect-ratio: 21 / 10;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  background: var(--panel) var(--pattern-dots);
+
+  p {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  cite {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-style: normal;
+    color: var(--lime);
+  }
+}
+
+@media (max-width: 900px) {
+  .i-ghost,
+  .i-casper,
+  .i-qi,
+  .interest-quote {
     grid-column: 1 / -1;
   }
 
-    .gallery-item:nth-child(6) {
+  .i-casper img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .i-coffee,
+  .i-mountain {
+    grid-column: span 6;
+  }
+
+  .i-sword {
     grid-column: 1 / -1;
+
+    img {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .interest-quote {
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .interests-sheet > * {
+    grid-column: 1 / -1;
+  }
+
+  .interests-sheet img,
+  .i-casper img,
+  .i-sword img {
+    aspect-ratio: 3 / 2;
   }
 }

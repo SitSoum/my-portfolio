@@ -1,134 +1,104 @@
+// Experience's own pattern: rows of outline chevrons, faint behind the section.
+$chevron-rows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='28'%3E%3Cpath d='M12 9l5 5-5 5M19 9l5 5-5 5' fill='none' stroke='%23243038' stroke-width='1.2'/%3E%3C/svg%3E");
+
+.experience-section {
+  border-top: 1px solid var(--line);
+  background: $chevron-rows;
+}
+
+// Experience: a single rail with one card per role, so it reads the same with one entry or many.
+
 .experience-timeline {
   position: relative;
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0;
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
 }
 
 .timeline-container {
-  padding: 10px 50px;
   position: relative;
-  width: 50%;
+  max-width: 46rem;
+
+  & + & {
+    margin-top: 1.5rem;
+  }
+}
+
+// The rail hangs like a plumb line: a lime circle at each role, and smaller circles where the line ends.
+.timeline-node {
+  position: absolute;
+  top: 1.25rem;
+  left: calc(-2rem - 12px);
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 4px solid var(--bg);
+}
+
+.experience-timeline {
+  padding-bottom: 3rem;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  // A grey circle on the rail, then a small dot at its end.
+  &::before {
+    bottom: 1.5rem;
+    left: -8px;
+    width: 15px;
+    height: 15px;
+    background: #4a5862;
+  }
+
+  &::after {
+    bottom: -4px;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    background: var(--muted);
+  }
 }
 
 .timeline-text-box {
-  padding: 20px 30px;
-  background: #fff;
-  position: relative;
-  border-radius: 6px;
-  font-size: 15px;
-  box-shadow: 0px 8px 16px 7px rgba(0, 0, 0, 0.5);
-  font-size: 15px;
-  min-height: 155px;
+  padding: 1.25rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 
-}
-
-.experience-timeline .left-container {
-  left: 0;
-}
-
-.experience-timeline .right-container {
-  left: 50%;
-}
-
-.experience-timeline::after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 100%;
-  background: #2563eb;
-  top: 0;
-  left: 50%;
-  margin-left: -3px;
-  z-index: -1;
-}
-
-.timeline-text-box h2 {
-  font-weight: 600;
-}
-
-.timeline-text-box small {
-  display: inline-block;
-  margin-bottom: 15px;
-}
-
-.timeline-container .left-container-arrow {
-  height: 0;
-  width: 0;
-  position: absolute;
-  top: 28px;
-  z-index: 1;
-  border-top: 15px solid transparent;
-  border-bottom: 15px solid transparent;
-  border-left: 15px solid white;
-  right: -15px;
-}
-
-.timeline-container .right-container-arrow {
-  height: 0;
-  width: 0;
-  position: absolute;
-  top: 28px;
-  z-index: 1;
-  border-top: 15px solid transparent;
-  border-bottom: 15px solid transparent;
-  border-right: 15px solid white;
-  left: -15px;
-}
-
-.timeline-node {
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  right: -20px;
-  top: 32px;
-  z-index: 10;
-  background: #0e141b;
-}
-
-.right-container .timeline-node {
-  left: -20px;
-}
-
-@media screen and (max-width: 800px) {
-  .experience-timeline {
-    margin: 50px auto;
+  h3 {
+    font-size: 1.25rem;
   }
 
-  .experience-timeline::after {
-    left: 31px;
+  // Dates sit on a slanted lime tag, like the angled bars on the reference sheets.
+  small {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    margin: 0.5rem 0 0.75rem 0.3rem;
+    padding: 0.05rem 0.7rem;
+    color: var(--lime-ink);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--lime);
+      transform: skewX(-20deg);
+    }
   }
 
-  .timeline-container {
-    width: 100%;
-    padding-left: 80px;
-    padding-right: 25px;
+  ul {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    list-style: disc;
+    padding-left: 1.1rem;
   }
-
-    .timeline-text-box {
-    font-size: 13px;
-  }
-
-  .timeline-text-box small {
-    margin-bottom: 10px;
-  }
-
-  .experience-timeline .right-container {
-    left: 0;
-  }
-
-  .left-container .timeline-node,
-  .right-container .timeline-node {
-    left: 10px;
-  }
-
-  .timeline-container .left-container-arrow,
-  .timeline-container .right-container-arrow {
-    border-right: 15px solid #fff;
-    border-left: 0;
-    left: -15px;
-  }
-
-
 }

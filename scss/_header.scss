@@ -1,160 +1,111 @@
-header {
+// Compact fixed header; on small screens the links fold into a menu opened by a real button.
+
+.header {
   position: fixed;
-  top: 1rem;
-  left: 50%;
-  transform: translate(-50%);
+  inset: 0 0 auto;
+  z-index: 1000;
+  height: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5rem;
-  background-color: #0e141b;
+  gap: 1.5rem;
+  padding: 0 var(--gutter);
+  background: rgba(16, 22, 27, 0.92);
   backdrop-filter: blur(8px);
-  color: #94a3b8;
-  padding: 0.5rem 1.5rem;
-  border-radius: 3rem;
-  z-index: 1000;
+  border-bottom: 1px solid var(--line);
 }
 
 .logo {
-  color: white;
-  font-size: 1.3rem;
-  font-weight: 600;
-  text-wrap: nowrap;
-  transition: 0.3s ease-in-out;
-
-  :hover {
-    transform: scale(1.1);
-  }
-}
-
-.logo:hover {
-  transform: scale(1.1);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 0.25rem;
+
+  a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 180ms var(--ease);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 8px;
+      height: 2px;
+      background: var(--lime);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
+    }
+
+    &:hover,
+    &.active {
+      color: var(--text);
+    }
+
+    &.active::after {
+      transform: scaleX(1);
+    }
+  }
 }
 
-li a {
-  position: relative;
-  color: #94a3b8;
-  font-weight: 300;
-}
-
-li a::before {
-  position: absolute;
-  content: "";
-  width: 0;
-  left: 0;
-  height: 5px;
-  top: 25px;
-  border-radius: 1rem;
-  transition: 0.3s ease-in-out;
-  background-color: #2563eb;
-}
-
-li a:hover::before ,li a.active::before {
-  width: 100%;
-}
-
-
-
-.visit-btn {
-  padding: 0.8rem 1.5rem;
-  border-radius: 3rem;
-  border: none;
-  font-weight: 500;
-  font-size: 1rem;
-  color: white;
-  cursor: pointer;
-  text-wrap: nowrap;
-  transition: 0.3s ease-in-out;
-  background-color: #2563eb;
-}
-
-.visit-btn:hover {
-  border: white;
-  background-color: black;
-  transform: scale(1.03);
-}
-
-#menu-icon {
-  font-size: 2rem;
+.menu-button {
   display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
-@media (max-width: 1280px) {
-  header {
-    padding: 1rem 2rem;
-    gap: 2rem;
-  }
-}
-
-@media (max-width: 768px) {
-  header {
-    padding: 1rem 1rem;
-    gap: 1rem;
-  }
-
-  header .logo {
-    font-size: 1rem;
-  }
-
-  header .visit-btn {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
-  header #menu-icon {
-    display: block;
+@media (max-width: 720px) {
+  .menu-button {
+    display: inline-flex;
   }
 
   .nav-links {
     position: absolute;
-    right: 10%;
-    top: 100%;
-    margin-top: 1rem;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    text-align: right;
-    background-color: #0e141b;
-    border-radius: 1.5rem;
-    gap: 0;
-    padding-top: 0.5rem;
-    padding-bottom: 1rem;
-    padding-left: 1rem;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
     display: none;
-  }
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
 
-  .nav-links li {
-    margin-top: 0rem;
-    padding: 1rem;
-  }
+    &.open {
+      display: flex;
+    }
 
-  .nav-links.active {
-    display: block;
-  }
+    a {
+      width: 100%;
+      min-height: 48px;
+      padding: 0;
+      font-size: 1rem;
 
-  header {
-    width: 100%;
-    padding: 1rem 5rem;
-    gap: 8rem;
-    border-radius: 0;
-  }
-
-  header .logo {
-    font-size: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  header {
-    padding: 1rem 2rem;
-    // gap: 4rem;
-    gap:0
-  
+      &::after {
+        left: 0;
+        right: auto;
+        width: 1.5rem;
+      }
+    }
   }
 }

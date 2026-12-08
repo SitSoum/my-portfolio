@@ -1,136 +1,207 @@
-.contact-container {
-    height: 100vh;
-    display: flex;
+// Contact: a drawing title block. The 1px gaps of the grid draw the rules between cells.
+
+.contact {
+  border-top: 1px solid var(--line);
+}
+
+.title-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(220px, 0.7fr);
+  grid-template-areas:
+    "head    head    side"
+    "name    email   side"
+    "message message send";
+  gap: 1px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.tb-cell {
+  position: relative;
+  background: var(--panel);
+  padding: 1rem 1.25rem;
+}
+
+.tb-head {
+  grid-area: head;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem;
+  padding-right: calc(22% + 1.25rem);
+
+  // Section hatching at 45°, as on a cut face in a drawing, with one split hexagon (half lime, half grey) over it.
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 22%;
+  }
+
+  &::before {
+    border-left: 1px solid var(--line);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M-3 3l6-6M0 12L12 0M9 15l6-6' stroke='%233d4a54' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+
+  &::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M20 1.5L2.7 11.5v23L20 44.5z' fill='%23cdeb2c'/%3E%3Cpath d='M20 1.5l17.3 10v23L20 44.5z' fill='%234a5862'/%3E%3C/svg%3E") center / 44px no-repeat;
+  }
+
+  h2 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1;
+  }
+
+  p {
+    max-width: 32rem;
+    margin-top: 0.85rem;
+    color: var(--muted);
+  }
+}
+
+.tb-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tb-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  a {
+    display: inline-flex;
+    gap: 0.4rem;
     align-items: center;
-    justify-content: space-between;
-    background: #0e141b;
-}
-
-.contact-container::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 50%;
-
-  background-image: url("../assets/images/coffee.png");
-  background-size: cover;
-  background-position: center;
-
-  z-index: 0;
-}
-
-.contact-left {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    gap: 20px;
-    z-index: 1;
-    background: #fff;
-    padding: 2rem;
-    border-radius: 10px;
-}
-
-.contact-left-title h2 {
+    min-height: 36px;
     font-weight: 600;
-    color: #2563eb;
-    font-size: 40px;
-    margin-bottom: 5px;
+
+    span {
+      color: var(--muted);
+      transition: transform 180ms var(--ease);
+    }
+
+    &:hover span {
+      color: var(--lime);
+      transform: translate(2px, -2px);
+    }
+  }
+
+  .tb-gap {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
 }
 
-.contact-left hr {
-    border: none;
-    width: 120px;
-    height: 5px;
-    background-color: #2563eb;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
+.tb-name { grid-area: name; }
+.tb-email { grid-area: email; }
+.tb-message { grid-area: message; }
 
-.contact-inputs {
-    width: 400px;
-    height: 50px;
-    border: none;
+// Fields sit inside their cells with no box of their own; the cell lights up while you type in it.
+.tb-field {
+  display: flex;
+  flex-direction: column;
+  cursor: text;
+  transition: background-color 180ms var(--ease);
+
+  input,
+  textarea {
+    width: 100%;
+    flex: 1;
+    padding: 0.15rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 1.05rem;
     outline: none;
-    padding-left: 25px;
-    font-weight: 500;
-    color: #666;
-    border-radius: 50px;
-    border: 2px solid #0e141b;
-}
+  }
 
-.contact-left textarea {
-    height: 140px;
-    width: 400px;
-    padding: 15px;
-    border-radius: 25px;
-}
+  textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
 
-.contact-inputs:focus {
-    border: 2px solid #2563eb;
-}
-
-.contact-container::placeholder {
-    color: #a9a9a9;
-}
-
-.contact-left button {
-    display: flex;
-    align-items: center;
-    padding: 15px 30px;
-    font-size: 16px;
-    color: #fff;
-    gap: 10px;
-    border: 2px solid #0e141b;
-    border-radius: 50px;
-    background: #0e141b;
-    cursor: pointer;
-    font-weight: 300;
-    transition:
-        transform 0.3s ease-in-out,
-        box-shadow 0.3s ease;
-}
-
-.contact-left button:hover,
-.contact-left button:focus-visible {
-    background-color: white;
-    color: #0e141b;
-    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.3);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .element:hover,
-    .element:focus-visible {
-        transform: scale(1.05) translateY(-5px);
-    }
-}
-
-.contact-right {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  &:focus-within {
+    background: var(--panel-raised);
+    outline: 2px solid var(--lime);
+    outline-offset: -2px;
     z-index: 1;
-}
-.contact-right img {
-    width: 25vw;
-    height: 25vw;
-}
 
-.contact-left button i:hover {
-    transition: 0.3s ease-in-out;
+    .tb-label {
+      color: var(--lime);
+    }
+  }
 }
 
-@media (max-width: 768px) {
-    .contact-inputs {
-        width: 80vw;
-    }
+// The one lime block on the sheet: the whole cell is the button.
+.tb-send {
+  grid-area: send;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease);
 
-    .contact-right {
-        display: none;
-    }
+  .arrow {
+    transition: transform 200ms var(--ease);
+  }
 
-    .contact-left textarea {
-        width: 80vw;
+  &:hover {
+    background: #dcf55a;
+
+    .arrow {
+      transform: translateX(4px);
     }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -6px;
+  }
+}
+
+@media (max-width: 760px) {
+  .tb-head {
+    padding-right: 1.25rem;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .title-block {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "name"
+      "email"
+      "message"
+      "send"
+      "side";
+  }
+
+  .tb-send {
+    min-height: 64px;
+    align-items: center;
+  }
+
+  .tb-side .tb-gap {
+    margin-top: 0;
+  }
 }

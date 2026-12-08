@@ -1,64 +1,127 @@
-const menuIcon = document.querySelector("#menu-icon");
+// =========================
+// Mobile navigation
+// =========================
+
+const menuButton = document.querySelector(".menu-button");
 const navLinks = document.querySelector(".nav-links");
 const navItems = document.querySelectorAll(".nav-links a");
 
-menuIcon.onclick = () => {
-  navLinks.classList.toggle("active");
-};
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menuButton.querySelector("i").className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+}
 
+menuButton.addEventListener("click", () => {
+  setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+});
+
+// Close the menu after a link is chosen, and on Escape (returning focus to the button).
+navItems.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
 // =========================
 // Active section on scroll
 // =========================
 
-const sections = document.querySelectorAll("section");
+const sections = document.querySelectorAll("main section[id]");
 
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-
-        navItems.forEach((link) => {
-          link.classList.remove("active");
-        });
-
-        const activeLink = document.querySelector(
-          `.nav-links a[href="#${entry.target.id}"]`
-        );
-
-        if (activeLink) {
-          activeLink.classList.add("active");
-        }
-      }
+      if (!entry.isIntersecting) return;
+      navItems.forEach((link) => {
+        const current = link.getAttribute("href") === "#" + entry.target.id;
+        link.classList.toggle("active", current);
+        if (current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
     });
   },
-  {
-    threshold: 0.3
-  }
+  { rootMargin: "-40% 0px -55% 0px" }
 );
 
-sections.forEach((section) => {
-  observer.observe(section);
-});
+sections.forEach((section) => observer.observe(section));
 
+// =========================
+// Project viewer
+// =========================
+// A project with a data-video path gets a Play demo button and chapter buttons.
+// The video element is created only when the visitor asks for it.
 
-// Close mobile menu after clicking
-navItems.forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-  });
-});
+const players = [];
 
-const galleryImages = document.querySelectorAll(".project-gallery img");
+document.querySelectorAll(".project").forEach((project) => {
+  const source = project.dataset.video;
+  if (!source) return;
 
-galleryImages.forEach((image) => {
-  image.addEventListener("click", (event) => {
-    event.stopPropagation();
+  const media = project.querySelector(".project-media");
+  const poster = project.querySelector(".project-poster");
+  const playButton = project.querySelector(".play-demo");
+  const chapterList = project.querySelector(".chapters");
+  const chapters = [...project.querySelectorAll(".chapter")];
+  const title = project.querySelector("h3")?.textContent.trim() || "Project";
+  let video = null;
 
-    galleryImages.forEach((img) => {
-      img.classList.remove("active-image");
+  project.classList.add("has-video");
+  playButton.hidden = false;
+  if (chapterList) chapterList.hidden = false;
+
+  // Create the inline player in the same frame as the poster.
+  function load() {
+    if (video) return video;
+    video = document.createElement("video");
+    video.src = source;
+    video.poster = poster.currentSrc || poster.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", title + " demo");
+    if (project.dataset.captions) {
+      const track = document.createElement("track");
+      Object.assign(track, { kind: "captions", src: project.dataset.captions, srclang: "en", label: "English", default: true });
+      video.append(track);
+    }
+    video.addEventListener("play", () => {
+      players.forEach((other) => { if (other !== video) other.pause(); });
     });
+    video.addEventListener("timeupdate", markChapter);
+    media.append(video);
+    media.classList.add("playing");
+    players.push(video);
+    return video;
+  }
 
-    image.classList.add("active-image");
+  // Seek once the duration is known; before that, setting currentTime may be ignored.
+  function playFrom(seconds) {
+    const player = load();
+    const start = () => {
+      if (seconds !== null) player.currentTime = Math.min(seconds, player.duration || seconds);
+      player.play().catch(() => {});
+    };
+    if (player.readyState >= 1) start();
+    else player.addEventListener("loadedmetadata", start, { once: true });
+    player.focus({ preventScroll: true });
+  }
+
+  // Highlight the chapter that contains the current playback time.
+  function markChapter() {
+    let active = null;
+    chapters.forEach((chapter) => {
+      if (video.currentTime >= Number(chapter.dataset.time) - 0.25) active = chapter;
+    });
+    chapters.forEach((chapter) => chapter.setAttribute("aria-current", String(chapter === active)));
+  }
+
+  playButton.addEventListener("click", () => playFrom(null));
+  chapters.forEach((chapter) => {
+    chapter.addEventListener("click", () => playFrom(Number(chapter.dataset.time)));
   });
 });

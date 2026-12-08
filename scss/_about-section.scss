@@ -1,295 +1,120 @@
-.about {
-  display: flex;
+// Hero: name, short description and actions on the left; the portrait in a blueprint frame on the right.
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  justify-content: space-between;
-  overflow: hidden;
-  isolation: isolate;
-  padding-bottom: 0;
-  padding-left: 0;
-  padding-right: 0;
-  width: 100%;
-  height: 100%;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  min-height: min(100svh, 860px);
+  margin: 0 auto;
+  padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4rem));
+  padding-bottom: clamp(2rem, 5vw, 4rem);
 }
 
-.about-container {
-  position: relative;
-  isolation: isolate;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6rem;
-  width: 100%;
-  height: 100%;
-}
-
-.about-img-container {
-  width: 30%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  border-bottom: 2px solid#60a5fa;
-}
-
-.circle {
-  position: absolute;
-  border-radius: 50%;
-  z-index: 0;
-  
-}
-
-
-
-.circle-big {
-  width: 60vh;
-  height: 60vh;
-  background: #2563eb;
-  z-index: 0;
- 
-}
-
-.circle-small {
-  width: 45vh;
-  height: 45vh;
-  background: #60a5fa;
-  z-index: 1;
-  left: -50%;
- 
-}
-
-
-
-
-.about-img-container img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  position: relative;
-  z-index: 2;
-}
-
-.about-info-box {
+.hero-text {
   display: flex;
   flex-direction: column;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
-  gap: 1.8rem;
-  width: 70%;
-  padding: 2rem 5%;
+  align-items: flex-start;
+  gap: 1.25rem;
+  animation: hero-in 240ms var(--ease) both;
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1;
+  }
 }
 
-.about-info-box h3 {
-  font-size: 1.8rem;
-  font-weight: 500;
-  opacity: 0.8;
-}
-
-.about-info-box h1 {
-  font-size: 4rem;
+.hero-role {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   font-weight: 600;
+  color: var(--lime);
 }
 
-.about-info-box span {
-  color: #2563eb;
-  font-size: 2rem;
+.hero-summary {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.05rem;
 }
 
-
-
-
-
-.download-cv-btn{
-  color: #0e141b;
-  transition: all 0.5s ease-out;
-
-  background: linear-gradient(to right, #2563eb 50%, #FFF 50%);
-  background-size: 200% 100%;
-  background-position: right;
+.hero-actions {
+  margin-top: 0.5rem;
 }
 
-.download-cv-btn:hover{
-  background-position: left;
-  color: #FFF;
-}
-
-.about-link-contact{
-     color: #0e141b;
-
-      background: linear-gradient(to top, #2563eb 50%, #FFF 50%);
-  background-size: 100% 200%;
-  background-position: top;
-}
-
-.about-link-contact:hover{
-  background-position: bottom;
-  color: #FFF;
-}
-
-
-
-
-
-
-
-.about-social {
+.hero-social {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+
+  i {
+    font-size: 1.1rem;
+  }
 }
 
-.about-social i {
-  font-size: 2.5rem;
-  cursor: pointer;
-//   transition: 0.2s ease-in-out;
-}
-
-
-.social-button {
-  display: flex;
-  align-items: center;
-  height: 60px;
-  width: 60px;
-  margin: 0 5px;
+// The portrait frame: a drafting grid, one broad lime band and a single circle, behind a cut-out photo.
+.hero-art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 440px;
+  justify-self: end;
   overflow: hidden;
-  background: white;
-  border-radius: 50px;
-  cursor: pointer;
-  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1);
-  transition: width 0.3s ease-out;
-  color: #0e141b;
-}
-.social-button:hover {
-  width: 200px;
-}
+  border: 1px solid var(--line);
+  background-color: #141c22;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+  animation: hero-in 260ms 60ms var(--ease) both;
 
-.social-icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 60px;
-  width: 60px;
-  border-radius: 50%;
-  transition: all 0.3s ease-in-out;
-}
-
-.github-button:hover {
-  span {
-    color: #333;
-  }
-  .social-icon {
-    background-color: #333;
-
-    i {
-      color: #fff;
-    }
-  }
-}
-
-.linkedin-button:hover {
-  span {
-    color: #0a66c2;
-  }
-  .social-icon {
-    background-color: #0a66c2;
-
-    span {
-      color: #0a66c2;
-    }
-    i {
-      color: #fff;
-    }
-  }
-}
-
-.social-icon i {
-  font-size: 25px;
-  line-height: 1;
-  transition: all 0.3s ease-in-out;
-}
-
-.social-button span {
-  white-space: nowrap;
-  font-size: 20px;
-  font-weight: 500;
-  margin-left: 10px;
-}
-
-@media (max-width: 1280px) {
-  .about .about-container {
-    gap: 3rem;
-  }
-
-  .circle-big {
-    width: 35vh;
-    height: 35vh;
-    background: #2563eb;
-  }
-
-  .circle-small {
-    width: 25vh;
-    height: 25vh;
-    background: #60a5fa;
-    top: 15px;
-    left: 15px;
-  }
-}
-
-@media (max-width: 768px) {
-  .about-container {
-    flex-direction: column;
-  }
-
-  .circle-big {
-    width: 25vh;
-    height: 25vh;
-    background: #2563eb;
-  }
-
-  .circle-small {
-    width: 15vh;
-    height: 15vh;
-    background: #60a5fa;
-    top: 50%;
+  img {
+    position: absolute;
+    z-index: 1;
     left: 50%;
+    bottom: 0;
+    height: 94%;
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%);
   }
 }
 
-@media (max-width: 600px) {
-  .about-container img {
-    width: 80vw;
-  }
+.hero-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 
-  .about-info-box input::placeholder {
-    font-size: 0.5rem;
-  }
-
-  .circle-big {
-    width: 45vh;
-    height: 45vh;
-    background: #2563eb;
-  }
-
-  .circle-small {
-    width: 25vh;
-    height: 25vh;
-    background: #60a5fa;
-    top: 30px;
-    left: 45px;
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: calc(var(--header-h) + 2rem);
+  }
 
-  .about-info-box h1 {
-  font-size: 2rem;
-  font-weight: 600;
+  .hero-art {
+    justify-self: center;
+    max-width: 360px;
+  }
 }
 
-.about-info-box span {
-  
-  font-size: 1rem;
-}
+@media (max-width: 420px) {
+  .hero-actions {
+    width: 100%;
+
+    .btn {
+      flex: 1 1 0;
+      padding-inline: 1rem;
+    }
+  }
 }
