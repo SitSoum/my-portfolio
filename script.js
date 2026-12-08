@@ -33,7 +33,6 @@ function setMenu(open) {
   navLinks.classList.toggle("open", open);
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  menuButton.querySelector("i").className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
 }
 
 menuButton.addEventListener("click", () => {

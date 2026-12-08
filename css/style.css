@@ -131,6 +131,12 @@ section {
   color: var(--muted);
 }
 
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
 .btn-group {
   display: flex;
   flex-wrap: wrap;
@@ -274,8 +280,17 @@ section {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: transparent;
-  font-size: 1.2rem;
   cursor: pointer;
+}
+.menu-button .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.menu-button .icon-close, .menu-button[aria-expanded=true] .icon-open {
+  display: none;
+}
+.menu-button[aria-expanded=true] .icon-close {
+  display: block;
 }
 
 @media (max-width: 720px) {
@@ -368,8 +383,9 @@ section {
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
 }
-.hero-social i {
-  font-size: 1.1rem;
+.hero-social .icon {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .hero-art {
@@ -649,8 +665,9 @@ section {
   top: 50%;
   transform: translate(-50%, -50%);
 }
-.play-demo i {
-  font-size: 0.85rem;
+.play-demo .icon {
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 .project-media.playing .project-poster,
@@ -1471,11 +1488,11 @@ button:focus-visible .arrow::after,
   opacity: 1;
 }
 
-.menu-button i {
+.menu-button .icon {
   transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.menu-button[aria-expanded=true] i {
+.menu-button[aria-expanded=true] .icon {
   transform: rotate(90deg);
 }
 

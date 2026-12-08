@@ -139,6 +139,13 @@ section {
   color: var(--muted);
 }
 
+// Inline SVG icons take the text colour and sit at text size unless a section sets otherwise.
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
 .btn-group {
   display: flex;
   flex-wrap: wrap;

@@ -82,8 +82,9 @@ $dash-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   top: 50%;
   transform: translate(-50%, -50%);
 
-  i {
-    font-size: 0.85rem;
+  .icon {
+    width: 0.85rem;
+    height: 0.85rem;
   }
 }
 

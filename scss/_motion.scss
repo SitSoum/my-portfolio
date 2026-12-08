@@ -298,11 +298,11 @@ button:focus-visible .arrow,
 }
 
 // Transformation: the menu icon turns as it changes between bars and a cross.
-.menu-button i {
+.menu-button .icon {
   transition: transform 220ms $in;
 }
 
-.menu-button[aria-expanded="true"] i {
+.menu-button[aria-expanded="true"] .icon {
   transform: rotate(90deg);
 }
 
