@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-43 -2.5 156 57" width="156" height="57" role="img"><title>SSD</title>
+<g transform="skewX(-38)">
+  <g fill="none" stroke="#F2F4F3" stroke-width="3.75" stroke-linejoin="round">
+    <path d="M33 0H10L0 10V23L8 31H23L26 34V39L23 42H0V52H27L36 43V30L28 22H13L10 19V13L13 10H33Z"/>
+    <path transform="translate(35)" d="M33 0H10L0 10V23L8 31H23L26 34V39L23 42H0V52H27L36 43V30L28 22H13L10 19V13L13 10H33Z"/>
+  </g>
+  <path fill="#CDEB2C" fill-rule="evenodd" transform="translate(72.2)" d="M0 0H23L38 13V38L23 52H0Z M10 11V41H20L28 34V17L20 11Z"/>
+</g>
+</svg>
