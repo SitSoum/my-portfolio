@@ -1,4 +1,27 @@
 // =========================
+// Motion
+// =========================
+// Sections start hidden only when this class is set, so without JavaScript, or with reduced motion,
+// everything is simply visible.
+
+const motionOK = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+if (motionOK && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion");
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        reveal.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+  );
+  document.querySelectorAll("[data-reveal]").forEach((element) => reveal.observe(element));
+}
+
+// =========================
 // Mobile navigation
 // =========================
 

@@ -120,11 +120,11 @@
           <h1>Sit Soum Dao</h1>
           <p class="hero-role">IT Engineering student and junior full-stack developer</p>
           <ul class="tech-row" aria-label="Tools I work with">
-            <li><img src="https://cdn.simpleicons.org/nextdotjs/aab6bd" width="20" height="20" alt="" loading="lazy" />Next.js</li>
-            <li><img src="https://cdn.simpleicons.org/react/aab6bd" width="20" height="20" alt="" loading="lazy" />React Native</li>
-            <li><img src="https://cdn.simpleicons.org/android/aab6bd" width="20" height="20" alt="" loading="lazy" />Android</li>
-            <li><img src="https://cdn.simpleicons.org/bun/aab6bd" width="20" height="20" alt="" loading="lazy" />Bun</li>
-            <li><img src="https://cdn.simpleicons.org/fastapi/aab6bd" width="20" height="20" alt="" loading="lazy" />FastAPI</li>
+            <li><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" width="20" height="20" alt="" loading="lazy" />Next.js</li>
+            <li><img src="https://cdn.simpleicons.org/react/61dafb" width="20" height="20" alt="" loading="lazy" />React Native</li>
+            <li><img src="https://cdn.simpleicons.org/android/3ddc84" width="20" height="20" alt="" loading="lazy" />Android</li>
+            <li><img src="https://cdn.simpleicons.org/bun/fbf0df" width="20" height="20" alt="" loading="lazy" />Bun</li>
+            <li><img src="https://cdn.simpleicons.org/fastapi/05998b" width="20" height="20" alt="" loading="lazy" />FastAPI</li>
           </ul>
           <div class="btn-group hero-actions">
             <a class="btn btn-primary" href="#projects">View Projects</a>
@@ -152,11 +152,11 @@
             </defs>
             <polygon points="250,0 330,0 270,70 190,70" fill="#2a343c" />
             <polygon points="250,0 330,0 270,70 190,70" fill="url(#halftone)" opacity="0.7" />
-            <g transform="rotate(-40 200 250)">
+            <g class="hero-bands"><g transform="rotate(-40 200 250)">
               <rect x="-160" y="135" width="720" height="92" rx="26" fill="#1d3a5c" />
               <rect x="240" y="135" width="320" height="92" rx="26" fill="url(#halftone)" />
               <rect x="-160" y="318" width="720" height="78" rx="26" fill="#cdeb2c" />
-            </g>
+            </g></g>
             <g stroke="#cdeb2c" stroke-width="1" fill="none">
               <line x1="0" y1="118" x2="400" y2="118" />
               <line x1="0" y1="438" x2="400" y2="438" />
@@ -193,7 +193,7 @@
             Project viewer. Set data-video to an MP4 path (and optionally data-captions to a .vtt file)
             to turn on the Play demo button and the chapter buttons. Leave it empty for a poster-only card.
           -->
-          <article class="project" data-video="" data-captions="" aria-labelledby="attendance-title">
+          <article class="project" data-reveal data-video="" data-captions="" aria-labelledby="attendance-title">
 
             <div class="project-main">
               <div class="project-visual">
@@ -266,7 +266,7 @@
 
           </article>
 
-          <article class="project" data-video="" aria-labelledby="palm-title">
+          <article class="project" data-reveal data-video="" aria-labelledby="palm-title">
             <div class="project-main">
               <div class="project-visual">
               <div class="project-media">
@@ -295,7 +295,7 @@
             </div>
           </article>
 
-          <article class="project" data-video="" aria-labelledby="pharmart-title">
+          <article class="project" data-reveal data-video="" aria-labelledby="pharmart-title">
             <div class="project-main">
               <div class="project-visual">
               <div class="project-media">
@@ -325,7 +325,7 @@
         </div>
       </section>
 
-      <section id="experience" class="experience-section">
+      <section id="experience" class="experience-section" data-reveal>
         <h2 class="section-title">Experience</h2>
         <div class="experience-timeline">
           <div class="timeline-container">
@@ -341,7 +341,7 @@
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <!-- Laid out like the title block in the corner of an engineering drawing: one ruled grid of cells. -->
-        <form class="title-block" action="https://api.web3forms.com/submit" method="POST">
+        <form class="title-block" data-reveal action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="0158e45d-ed4c-4776-897f-1e4fd6b73d2b" />
 
           <div class="tb-cell tb-head">
@@ -381,7 +381,7 @@
 
       <section class="interests" id="interests" aria-labelledby="interests-title">
         <!-- A drawing sheet: each interest is a numbered figure with a dimension line naming what it is. -->
-        <div class="interests-sheet">
+        <div class="interests-sheet" data-reveal>
           <h2 id="interests-title" class="interests-title">Interests &amp; hobbies</h2>
 
           <figure class="interest i-ghost">
@@ -456,8 +456,9 @@
     </main>
 
     <!-- Closing strip: dark diagonal slabs with lime edges and a few short lime dashes. -->
-    <div class="sheet-end" aria-hidden="true">
+    <div class="sheet-end" aria-hidden="true" data-reveal>
       <svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="slabs">
         <g transform="skewX(-38)">
           <rect x="120" y="0" width="190" height="160" fill="#141c22" />
           <rect x="360" y="0" width="90" height="160" fill="#19232a" />
@@ -479,6 +480,7 @@
           <line x1="830" y1="62" x2="858" y2="40" />
           <line x1="640" y1="30" x2="648" y2="24" />
           <line x1="1120" y1="128" x2="1138" y2="114" />
+        </g>
         </g>
       </svg>
     </div>

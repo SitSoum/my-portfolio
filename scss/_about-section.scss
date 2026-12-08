@@ -17,7 +17,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
-  animation: hero-in 240ms var(--ease) both;
 
   h1 {
     font-size: clamp(2.6rem, 7vw, 5rem);
@@ -83,7 +82,6 @@
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: -1px -1px;
-  animation: hero-in 260ms 60ms var(--ease) both;
 
   img {
     position: absolute;

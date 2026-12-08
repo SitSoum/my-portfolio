@@ -1,10 +1,1 @@
-.timeline-container {
-  animation: timeline-in 240ms var(--ease) both;
-}
-
-@keyframes timeline-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
+// Experience motion lives in _motion.scss.

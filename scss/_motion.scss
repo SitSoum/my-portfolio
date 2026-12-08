@@ -1,0 +1,316 @@
+// Motion, following the UI animation principles: easing, offset and delay, masking, value change,
+// cloning, transformation and parallax.
+// Content only ever enters. Only decoration moves on the way out. Elements hide before their entry
+// only under `.motion`, which script.js sets when JavaScript runs and reduced motion is off.
+
+$in: cubic-bezier(0.2, 0.7, 0.2, 1);   // decelerate into place
+$out: cubic-bezier(0.5, 0, 0.75, 0);   // accelerate away
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+// Diagonal wipe whose leading edge leans like the bands.
+@keyframes wipe {
+  from { clip-path: polygon(-40% 0, -40% 0, -80% 100%, -80% 100%); }
+  to { clip-path: polygon(-40% 0, 140% 0, 100% 100%, -80% 100%); }
+}
+
+@keyframes draw-x {
+  from { transform: scaleX(0); }
+}
+
+// Insets are negative at the sides and bottom so the node and rail end, which sit outside the box, stay whole.
+@keyframes draw-down {
+  from { clip-path: inset(-20px -40px 100% -40px); }
+  to { clip-path: inset(-20px -40px -20px -40px); }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+}
+
+@keyframes slide-tag {
+  from { opacity: 0; transform: translateX(-10px); }
+}
+
+@keyframes sweep {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes turn {
+  from { opacity: 0; transform: rotate(-60deg); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(48px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // ---------- Hero, on load: text in reading order, then the portrait wiped in along the band.
+  .hero-text > * {
+    animation: rise 260ms $in both;
+  }
+
+  @for $i from 1 through 6 {
+    .hero-text > :nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 45}ms;
+    }
+  }
+
+  .hero-art {
+    animation: wipe 560ms 160ms $in both;
+  }
+
+  // ---------- Recent projects: the frame's rule comes up, the poster wipes in, the notes follow.
+  .motion .project[data-reveal] {
+    border-color: transparent;
+    transition: border-color 400ms $in;
+
+    .project-poster,
+    .project-body > *,
+    .dim {
+      opacity: 0;
+    }
+  }
+
+  .motion .project.in {
+    border-color: var(--line);
+
+    &:hover,
+    &:focus-within {
+      border-color: #4a5862;
+    }
+
+    .project-poster {
+      opacity: 1;
+      animation: wipe 600ms $in both;
+    }
+
+    .dim {
+      opacity: 1;
+      animation: draw-x 420ms 260ms $in both;
+    }
+
+    .project-body > * {
+      opacity: 1;
+      animation: rise 280ms $in both;
+    }
+
+    @for $i from 1 through 6 {
+      .project-body > :nth-child(#{$i}) {
+        animation-delay: #{120 + $i * 50}ms;
+      }
+    }
+  }
+
+  // ---------- Experience: the rail draws downward, the node pops, the date tag slides in.
+  // The section is watched, not the timeline: a fully clipped element never counts as visible.
+  .motion .experience-section[data-reveal] .experience-timeline {
+    clip-path: inset(-20px -40px 100% -40px);
+  }
+
+  .motion .experience-section.in .experience-timeline {
+    animation: draw-down 700ms $in both;
+
+    .timeline-node {
+      animation: pop 260ms 250ms $in both;
+    }
+
+    small {
+      animation: slide-tag 260ms 420ms $in both;
+    }
+  }
+
+  // ---------- Contact: cells fill in reading order, the hatching sweeps across, the hexagon turns once.
+  .motion .title-block[data-reveal] > .tb-cell,
+  .motion .title-block[data-reveal] .tb-head::before,
+  .motion .title-block[data-reveal] .tb-head::after {
+    opacity: 0;
+  }
+
+  .motion .title-block.in {
+    > .tb-cell {
+      opacity: 1;
+      animation: rise 280ms $in both;
+    }
+
+    @for $i from 2 through 7 {
+      > :nth-child(#{$i}) {
+        animation-delay: #{($i - 2) * 60}ms;
+      }
+    }
+
+    .tb-head::before {
+      opacity: 1;
+      animation: sweep 520ms 200ms $in both;
+    }
+
+    .tb-head::after {
+      opacity: 1;
+      animation: turn 520ms 420ms $in both;
+    }
+  }
+
+  // ---------- Interests: figures one after another, dimension lines extend from the middle, quote last.
+  .motion .interests-sheet[data-reveal] > * {
+    opacity: 0;
+  }
+
+  .motion .interests-sheet.in {
+    > * {
+      opacity: 1;
+      animation: rise 300ms $in both;
+    }
+
+    @for $i from 1 through 8 {
+      > :nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 70}ms;
+      }
+    }
+
+    .dim {
+      animation: draw-x 420ms 200ms $in both;
+    }
+  }
+
+  // ---------- Closing strip: the slabs slide in from the right.
+  .motion .sheet-end[data-reveal] svg {
+    opacity: 0;
+  }
+
+  .motion .sheet-end.in svg {
+    opacity: 1;
+    animation: slide-in 600ms $in both;
+  }
+
+  // ---------- Parallax and exits, tied to scrolling where the browser supports it (Firefox stays still).
+  @supports (animation-timeline: view()) {
+    // The frames hide their overflow, which makes them scroll containers, so their children can't use
+    // view() directly. Each frame names its own timeline against the page, and the layers inside use it.
+    .hero-art {
+      view-timeline: --hero-frame block;
+    }
+
+    .sheet-end {
+      view-timeline: --strip block;
+    }
+
+    // As the hero leaves, the drawing lags behind the portrait and the bands slide off to the left.
+    .hero-drawing {
+      animation: drawing-lag linear both;
+      animation-timeline: --hero-frame;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-bands {
+      animation: bands-out linear both;
+      animation-timeline: --hero-frame;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .sheet-end .slabs {
+      animation: slabs-drift linear both;
+      animation-timeline: --strip;
+      animation-range: cover;
+    }
+  }
+
+  @keyframes drawing-lag {
+    to { transform: translateY(40px); }
+  }
+
+  @keyframes bands-out {
+    to { transform: translateX(-60px); opacity: 0.35; }
+  }
+
+  @keyframes slabs-drift {
+    from { transform: translateX(40px); }
+    to { transform: translateX(-40px); }
+  }
+}
+
+// ---------- Hover and state motion (the reduced-motion rule in _base.scss shortens these to nothing).
+
+// Cloning: on hover an arrow leaves two fading copies behind it, like a row of chevrons.
+.arrow {
+  position: relative;
+  display: inline-block;
+
+  &::before,
+  &::after {
+    content: "→";
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transition:
+      transform 220ms $in,
+      opacity 220ms $in;
+  }
+}
+
+a:hover .arrow,
+a:focus-visible .arrow,
+button:hover .arrow,
+button:focus-visible .arrow,
+.project:hover .project-links .arrow {
+  transform: translateX(8px);
+
+  &::before {
+    opacity: 0.45;
+    transform: translateX(-7px);
+  }
+
+  &::after {
+    opacity: 0.2;
+    transform: translateX(-14px);
+  }
+}
+
+// Value change: tool logos sit in grey and take their brand colour on hover.
+.tech-row {
+  img {
+    filter: grayscale(1) brightness(1.3);
+    opacity: 0.75;
+    transition:
+      filter 200ms $in,
+      opacity 200ms $in;
+  }
+
+  li {
+    transition: border-color 200ms $in;
+  }
+
+  li:hover {
+    border-color: #4a5862;
+
+    img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+}
+
+// Transformation: the menu icon turns as it changes between bars and a cross.
+.menu-button i {
+  transition: transform 220ms $in;
+}
+
+.menu-button[aria-expanded="true"] i {
+  transform: rotate(90deg);
+}
+
+// The demo grows into the poster's frame when it starts.
+@keyframes grow-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+
+.project-media video {
+  animation: grow-in 240ms $in both;
+}
