@@ -34,6 +34,41 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d4a54;
+  border: 3px solid var(--bg);
+  border-radius: 6px;
+  min-height: 48px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lime);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #b8d425;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #3d4a54 var(--bg);
+  }
+}
 body {
   min-height: 100vh;
   background: var(--bg);
@@ -1184,6 +1219,16 @@ section {
     aspect-ratio: 3/2;
   }
 }
+.interest .photo-credit {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.interest .photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .sheet-end {
   height: clamp(72px, 9vw, 140px);
   overflow: hidden;

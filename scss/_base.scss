@@ -39,6 +39,45 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+// Scrollbar: a slim drafting-line thumb on the page colour that turns lime under the pointer.
+// Chrome, Edge and Safari use the ::-webkit-scrollbar parts (Chrome ignores them once scrollbar-color is set,
+// so the standard properties are given only to browsers without them, which is Firefox).
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d4a54;
+  border: 3px solid var(--bg);
+  border-radius: 6px;
+  min-height: 48px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lime);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #b8d425;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #3d4a54 var(--bg);
+  }
+}
+
 body {
   min-height: 100vh;
   background: var(--bg);

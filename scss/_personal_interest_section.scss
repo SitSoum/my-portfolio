@@ -167,3 +167,15 @@
     aspect-ratio: 3 / 2;
   }
 }
+
+// Credit line for photos that are not mine and need attribution.
+.interest .photo-credit {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
