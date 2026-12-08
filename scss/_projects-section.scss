@@ -97,6 +97,72 @@ $dash-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
     visibility 0s 200ms;
 }
 
+// Loading ring over the demo: a lime arc fills with the downloaded share; while that is unknown, a short arc turns.
+.video-loader {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 16, 20, 0.6);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 200ms var(--ease),
+    visibility 0s 200ms;
+
+  &.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms var(--ease);
+  }
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.loader-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: conic-gradient(var(--lime) calc(var(--progress) * 1%), var(--line) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  transition: --progress 300ms var(--ease);
+
+  .waiting & {
+    background: conic-gradient(var(--lime) 0 22%, var(--line) 0);
+    animation: loader-turn 900ms linear infinite;
+  }
+}
+
+.loader-value {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes loader-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@property --progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting .loader-ring {
+    animation: none;
+  }
+}
+
 .project-body {
   display: flex;
   flex-direction: column;

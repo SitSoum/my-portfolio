@@ -96,6 +96,34 @@ document.querySelectorAll(".project").forEach((project) => {
   playButton.hidden = false;
   if (chapterList) chapterList.hidden = false;
 
+  // Loading ring: shows how much of the video has downloaded until it can play, and spins while playback waits for data.
+  const loader = document.createElement("div");
+  loader.className = "video-loader";
+  loader.setAttribute("role", "status");
+  loader.innerHTML = '<span class="loader-ring"></span><span class="loader-value"></span>';
+  media.append(loader);
+  const loaderValue = loader.querySelector(".loader-value");
+
+  function showLoader(on) {
+    loader.classList.toggle("on", on);
+    if (!on) loader.removeAttribute("aria-label");
+  }
+
+  function showProgress() {
+    const { buffered, duration } = video;
+    if (!buffered.length || !duration) {
+      loader.classList.add("waiting");
+      loaderValue.textContent = "";
+      loader.setAttribute("aria-label", "Loading demo");
+      return;
+    }
+    const percent = Math.min(100, Math.round((buffered.end(buffered.length - 1) / duration) * 100));
+    loader.classList.remove("waiting");
+    loader.style.setProperty("--progress", percent);
+    loaderValue.textContent = percent + "%";
+    loader.setAttribute("aria-label", "Loading demo, " + percent + " percent");
+  }
+
   // Create the inline player in the same frame as the poster.
   function load() {
     if (video) return video;
@@ -115,7 +143,13 @@ document.querySelectorAll(".project").forEach((project) => {
       players.forEach((other) => { if (other !== video) other.pause(); });
     });
     video.addEventListener("timeupdate", markChapter);
-    media.append(video);
+    video.addEventListener("progress", showProgress);
+    video.addEventListener("loadedmetadata", showProgress);
+    video.addEventListener("waiting", () => { showProgress(); showLoader(true); });
+    ["canplay", "playing", "pause", "error"].forEach((type) => video.addEventListener(type, () => showLoader(false)));
+    showProgress();
+    showLoader(true);
+    media.insertBefore(video, loader);
     media.classList.add("playing");
     players.push(video);
     return video;

@@ -187,18 +187,18 @@
             Project viewer. Set data-video to an MP4 path (and optionally data-captions to a .vtt file)
             to turn on the Play demo button and the chapter buttons. Leave it empty for a poster-only card.
           -->
-          <article class="project" data-reveal data-video="" data-captions="" aria-labelledby="attendance-title">
+          <article class="project" data-reveal data-video="assets/videos/attendance-demo.mp4" data-captions="" aria-labelledby="attendance-title">
 
             <div class="project-main">
               <div class="project-visual">
               <div class="project-media">
                 <img
                   class="project-poster"
-                  src="assets/images/webcam.webp"
+                  src="assets/images/attendance-demo-poster.webp"
                   width="1400"
-                  height="746"
+                  height="788"
                   loading="lazy"
-                  alt="Live detection screen: the webcam view frames a student's face in green and labels it with his name, with today's attendance list below"
+                  alt="The Attendance app's Live detection page in light mode: the webcam view frames a student's face in green and labels it with his name"
                 />
                 <button class="btn btn-primary play-demo" type="button" hidden>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg> Play demo
@@ -209,20 +209,27 @@
                 <li>
                   <button class="chapter" type="button" data-time="0">
                     <span class="time">0:00</span>
-                    <strong>Set class hours</strong>
-                    <span>Start, end, and the late and early-leave minutes.</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="chapter" type="button" data-time="8">
-                    <span class="time">0:08</span>
                     <strong>Recognize a student</strong>
-                    <span>The camera names a student and checks them in.</span>
+                    <span>The camera names the student and checks them in, then the app switches from dark to light.</span>
                   </button>
                 </li>
                 <li>
-                  <button class="chapter" type="button" data-time="18">
-                    <span class="time">0:18</span>
+                  <button class="chapter" type="button" data-time="7">
+                    <span class="time">0:07</span>
+                    <strong>Check in and out</strong>
+                    <span>Today’s check-ins, late and left-early, as they happen.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="11">
+                    <span class="time">0:11</span>
+                    <strong>Set the class rules</strong>
+                    <span>Late and early-leave minutes for each class.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="15">
+                    <span class="time">0:15</span>
                     <strong>Export attendance</strong>
                     <span>The Excel daily log and register.</span>
                   </button>
