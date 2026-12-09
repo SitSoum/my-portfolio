@@ -340,20 +340,53 @@
             </div>
           </article>
 
-          <article class="project" data-reveal data-video="" aria-labelledby="pharmart-title">
+          <article class="project" data-reveal data-video="assets/videos/pharmart-demo.mp4" data-captions="" aria-labelledby="pharmart-title">
             <div class="project-main">
               <div class="project-visual">
               <div class="project-media">
                 <img
                   class="project-poster"
-                  src="assets/images/project-phamart.webp"
-                  width="1280"
-                  height="691"
+                  src="assets/images/pharmart-demo-poster.webp"
+                  width="1400"
+                  height="788"
                   loading="lazy"
-                  alt="Pharmart storefront showing medicines from several pharmacies"
+                  alt="A pharmacy page in Pharmart: its address, opening hours and a map with the driving route from the customer to the pharmacy"
                 />
+                <button class="btn btn-primary play-demo" type="button" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg> Play demo
+                </button>
               </div>
               <div class="dim" aria-hidden="true"><span>E-commerce</span></div>
+              <ol class="chapters" aria-label="Demo chapters" hidden>
+                <li>
+                  <button class="chapter" type="button" data-time="0">
+                    <span class="time">0:00</span>
+                    <strong>Find a pharmacy</strong>
+                    <span>Verified pharmacies on a map, with the route to each.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="6">
+                    <span class="time">0:06</span>
+                    <strong>Add to cart</strong>
+                    <span>Medicines from two pharmacies, grouped by pharmacy.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="15">
+                    <span class="time">0:15</span>
+                    <strong>Check out and pay</strong>
+                    <span>$1 delivery within a 15-minute walk, paid by card.</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="chapter" type="button" data-time="23">
+                    <span class="time">0:23</span>
+                    <strong>Pharmacy accepts</strong>
+                    <span>The order reaches the Seller Portal with its route.</span>
+                  </button>
+                </li>
+              </ol>
               </div>
 
               <div class="project-body">
@@ -364,6 +397,7 @@
                   medicines, manage their cart, and place orders from different
                   pharmacies.
                 </p>
+                <p class="tech">Next.js, Go, MariaDB, Stripe, MapLibre</p>
               </div>
             </div>
           </article>
